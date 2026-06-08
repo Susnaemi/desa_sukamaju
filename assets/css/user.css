@@ -1,0 +1,826 @@
+<style>
+    body{
+    background:#f4f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh; /* Tinggi penuh layar */
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    padding: 25px;
+    
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* KUNCI: ini akan membuat sidebar bisa di-scroll jika isinya panjang */
+    
+    box-shadow: 10px 0 40px rgba(0,0,0,.25);
+    z-index: 999;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:40px;
+}
+
+.menu-link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:16px 18px;
+    margin-bottom:12px;
+
+    border-radius:18px;
+
+    text-decoration:none;
+
+    color:#cbd5e1;
+
+    font-weight:600;
+
+    transition:all .35s ease;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.menu-link i{
+    font-size:18px;
+    transition:.35s;
+}
+
+.menu-link:hover{
+
+    color:white;
+
+    transform:
+    translateX(8px)
+    scale(1.02);
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(59,130,246,.25),
+        rgba(59,130,246,.08)
+    );
+
+    box-shadow:
+    0 0 25px rgba(59,130,246,.25);
+}
+
+.menu-link:hover i{
+
+    transform:
+    scale(1.2)
+    rotate(-5deg);
+
+    color:#60a5fa;
+}
+
+.menu-link::before{
+
+    content:'';
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#3b82f6;
+
+    transform:scaleY(0);
+
+    transition:.3s;
+}
+
+.menu-link:hover::before{
+
+    transform:scaleY(1);
+}
+
+.profile-box{
+
+    border:1px solid
+    rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    padding:15px;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    transition:.35s;
+}
+
+.profile-box{
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.08),
+        rgba(255,255,255,.04)
+    );
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    padding:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-decoration:none;
+
+    color:white;
+
+    transition:.35s;
+}
+
+.profile-box:hover{
+
+    transform:
+    translateY(-4px);
+
+    box-shadow:
+    0 0 30px rgba(59,130,246,.30);
+}
+
+.profile-avatar{
+
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #3b82f6,
+        #06b6d4
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-size:24px;
+
+    box-shadow:
+    0 0 20px rgba(59,130,246,.35);
+}
+
+.online-dot{
+
+    position:absolute;
+
+    right:3px;
+    bottom:3px;
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    border:2px solid white;
+
+    box-shadow:
+    0 0 10px #22c55e;
+}
+
+.profile-name{
+
+    font-size:15px;
+    font-weight:700;
+}
+
+.profile-info small{
+
+    color:#94a3b8;
+}
+
+.profile-box .bi-chevron-right{
+
+    margin-left:auto;
+
+    color:#64748b;
+}
+
+.profile-box:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 30px rgba(59,130,246,.25);
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+.profile-avatar{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #3b82f6,
+        #06b6d4
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-size:24px;
+
+    box-shadow:
+    0 0 20px rgba(59,130,246,.4);
+}
+
+.profile-name{
+
+    font-weight:700;
+    font-size:15px;
+}
+
+.profile-box small{
+    color:#94a3b8;
+}
+
+.logout-btn{
+
+    margin-top:15px;
+}
+
+.logout-btn:hover{
+
+    background:
+    rgba(239,68,68,.15);
+
+    box-shadow:
+    0 0 20px rgba(239,68,68,.3);
+}
+
+.main{
+    margin-left:260px;
+    padding:30px;
+    width:calc(100% - 260px);
+    box-sizing:border-box;
+}
+
+.main{
+    overflow-x:hidden;
+}
+
+canvas{
+    max-width:100%;
+}
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:40px;
+    margin-bottom:40px;
+}
+
+.menu-link:hover{
+
+    background:#198754;
+
+    color:white;
+}
+
+
+.card-modern{
+
+    border:none;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.card-modern:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.stat-icon{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:24px;
+} 
+
+/* ================= HERO ================= */
+
+.hero{
+    background:
+        linear-gradient(
+            rgba(0,0,0,.45),
+            rgba(0,0,0,.45)
+        ),
+        url('../img/desa.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    min-height: 320px;
+
+    border-radius: 35px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 25px 35px;
+
+    color: white;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content{
+    max-width: 850px;
+}
+
+.hero-badge{
+    display: inline-block;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 10px 20px;
+
+    font-size: 15px;
+
+    border-radius: 30px;
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
+}
+
+.hero h1{
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.hero p{
+    font-size: 18px;
+    color: rgba(255,255,255,.9);
+    max-width: 650px;
+}
+
+/* ================= SERVICE PANEL ================= */
+
+.service-panel{
+    background: white;
+
+    border-radius: 30px;
+
+    padding: 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 20px;
+
+    margin-top: -30px;
+
+    position: relative;
+    z-index: 10;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.08);
+}
+
+/* ================= SERVICE CARD ================= */
+
+.service-card{
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 22px;
+
+    text-decoration: none;
+
+    color: #333;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.08);
+
+    transition: all .3s ease;
+}
+
+.service-card:hover{
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.12);
+}
+
+/* ================= SERVICE ICON ================= */
+
+.service-icon{
+    width: 65px;
+    height: 65px;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 26px;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.12);
+
+    transition: .3s ease;
+}
+
+.service-icon i{
+    transition: .3s ease;
+}
+
+/* ================= WARNA ICON ================= */
+
+.blue{
+    background:linear-gradient(
+        135deg,
+        #60a5fa,
+        #2563eb
+    );
+
+    box-shadow:
+        0 0 20px rgba(37,99,235,.25);
+}
+
+.red{
+    background:linear-gradient(
+        135deg,
+        #f87171,
+        #dc2626
+    );
+
+    box-shadow:
+        0 0 20px rgba(220,38,38,.25);
+}
+
+.green{
+    background:linear-gradient(
+        135deg,
+        #4ade80,
+        #16a34a
+    );
+
+    box-shadow:
+        0 0 20px rgba(22,163,74,.25);
+}
+
+.purple{
+    background:linear-gradient(
+        135deg,
+        #a78bfa,
+        #7c3aed
+    );
+
+    box-shadow:
+        0 0 20px rgba(124,58,237,.25);
+}
+
+/* ================= TEXT ================= */
+
+.service-card h5{
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+.service-card span{
+    color: #888;
+    font-size: 13px;
+}
+
+.service-card h5{
+    color:#222;
+    margin:0;
+    font-weight:700;
+}
+
+.service-card span{
+    color:#777;
+    font-size:14px;
+}
+
+.service-card{
+    background:white;
+    border:1px solid #eef2f7;
+    border-radius:20px;
+    padding:20px;
+    text-decoration:none;
+    color:#333;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.service-card:hover{
+    transform:
+        translateY(-8px);
+
+    border-color:#dbeafe;
+
+    box-shadow:
+        0 20px 40px rgba(37,99,235,.12);
+}
+
+.service-icon{
+    width:65px;
+    height:65px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-size:26px;
+
+    transition:.3s ease;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.12);
+}
+
+.blue{
+    background:linear-gradient(
+        135deg,
+        #60a5fa,
+        #2563eb
+    );
+}
+
+.red{
+    background:linear-gradient(
+        135deg,
+        #f87171,
+        #dc2626
+    );
+}
+
+.green{
+    background:linear-gradient(
+        135deg,
+        #4ade80,
+        #16a34a
+    );
+}
+
+.purple{
+    background:linear-gradient(
+        135deg,
+        #a78bfa,
+        #7c3aed
+    );
+}
+
+.service-icon i{
+    transition:.3s ease;
+}
+
+.service-card:hover .service-icon i{
+    transform:scale(1.15);
+}
+
+.service-card h5{
+    margin:0;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    color:#111827;
+}
+
+.service-card span{
+    color:#6b7280;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.service-card:hover{
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.12);
+} 
+
+.berita-card{
+    overflow:hidden;
+}
+
+.berita-card img{
+    transition:.4s;
+}
+
+.berita-card:hover img{
+    transform:scale(1.05);
+}
+
+.berita-card h5{
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.row{
+    margin-left:0 !important;
+    margin-right:0 !important;
+}
+
+.card-modern{
+    width:100%;
+}
+
+.row{
+    width:100%;
+    margin:0;
+}
+
+.col-lg-8,
+.col-lg-4,
+.col-md-4{
+    padding:10px;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#f8fafc;
+    padding:12px;
+    border-radius:15px;
+    text-decoration:none;
+    color:#222;
+    margin-bottom:15px;
+}
+
+.profile-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#16a34a;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+.profile-name{
+    font-weight:700;
+}
+
+.menu-active{
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(59,130,246,.30),
+        rgba(59,130,246,.10)
+    );
+
+    color:white !important;
+
+    box-shadow:
+    0 0 25px rgba(59,130,246,.30);
+
+    border-left:
+    4px solid #60a5fa;
+}
+
+.menu-active i{
+    color:#60a5fa;
+}
+
+.footer {
+    width: 100%;
+    margin-top: 50px;
+    padding: 20px;
+    /* Warna latar belakang gelap agar tulisan putih terbaca */
+    background: #111827 !important; 
+    color: #cbd5e1 !important;
+}
+
+.footer-area {
+    background: #111827 !important; /* Warna senada dengan sidebar/dashboard */
+    color: #94a3b8 !important;      /* Warna teks abu-abu agar terbaca */
+    border-radius: 20px 20px 0 0;
+    margin-top: 30px;
+    padding: 20px !important;
+    text-align: center;
+}
+
+/* Aturan khusus untuk layar HP */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative !important; /* Sidebar tidak melayang lagi */
+        width: 100% !important;        /* Jadi lebar penuh */
+        height: auto !important;       /* Tinggi otomatis mengikuti menu */
+    }
+
+    .main {
+        margin-left: 0 !important;      /* Hilangkan jarak di kiri */
+        width: 100% !important;         /* Penuhi layar */
+        padding: 15px !important;       /* Beri jarak sedikit supaya tidak mepet */
+    }
+    
+    /* Agar card tidak terpotong */
+    .row {
+        margin: 0 !important;
+    }
+}
+
+</style>
